@@ -1,0 +1,144 @@
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    EMOTE DETECTOR TRAINING WORKFLOW                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+                              START HERE
+                                  │
+                                  ▼
+                    ┌─────────────────────────────┐
+                    │  Do you have training data? │
+                    └─────────────┬───────────────┘
+                                  │
+                    ┌─────────────┴─────────────┐
+                    │                           │
+                   NO                          YES
+                    │                           │
+                    ▼                           ▼
+        ┌───────────────────────┐   ┌──────────────────────┐
+        │  STEP 1: COLLECT DATA │   │  STEP 2: TRAIN MODEL │
+        │                       │   │                      │
+        │  python               │   │  python              │
+        │  data_collector.py    │   │  train_model.py      │
+        │                       │   │                      │
+        │  • Press 0-7 for pose │   │  • Loads your data   │
+        │  • Press 'a' to start │   │  • Trains AI model   │
+        │  • Collect 100 samples│   │  • Saves model       │
+        │  • Press 's' to save  │   │                      │
+        │  • Repeat for all     │   │  Takes ~30 seconds   │
+        │    poses you want     │   │                      │
+        │                       │   │                      │
+        │  Takes 10-15 minutes  │   └──────────┬───────────┘
+        └───────────┬───────────┘              │
+                    │                          │
+                    └──────────────┬───────────┘
+                                   │
+                                   ▼
+                       ┌───────────────────────┐
+                       │  STEP 3: RUN DETECTOR │
+                       │                       │
+                       │  python main.py       │
+                       │                       │
+                       │  • All emotes work!   │
+                       │  • Idle detection on  │
+                       │  • Try each pose      │
+                       │                       │
+                       └───────────┬───────────┘
+                                   │
+                                   ▼
+                       ┌───────────────────────┐
+                       │   Model working well? │
+                       └───────────┬───────────┘
+                                   │
+                       ┌───────────┴───────────┐
+                       │                       │
+                      YES                     NO
+                       │                       │
+                       ▼                       ▼
+              ┌────────────────┐    ┌──────────────────────┐
+              │  ENJOY! 🎮     │    │  Collect more data   │
+              │                │    │  (200+ per pose)     │
+              │  You're done!  │    │                      │
+              └────────────────┘    │  Then retrain:       │
+                                    │  python train_model  │
+                                    └──────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           KEYBOARD REFERENCE                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+DATA COLLECTOR (data_collector.py):
+───────────────────────────────────
+  0-7  │  Select pose (0=Laughing, 1=Yawning, etc.)
+  a    │  Start/Stop auto-collection
+  s    │  Save collected data
+  l    │  Load previously saved data
+  t    │  Train model with current data
+  q    │  Quit
+
+MAIN DETECTOR (main.py):
+────────────────────────
+  q    │  Quit
+  s    │  Save screenshot
+  t    │  Retrain model
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                              THE 8 POSES                                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  0  │  Laughing      │  Hands on waist, mouth open
+  1  │  Yawning       │  Hands over mouth
+  2  │  Crying        │  Hands covering face
+  3  │  Taunting      │  Fists near face
+  ───┼────────────────┼──────────────────────────────────────
+  4  │  Angry         │  Arms crossed, fists clenched
+  5  │  Celebrating   │  Arms raised up in victory
+  6  │  Confused      │  Hand on head, scratching
+  7  │  Thumbs Up     │  Thumb raised in approval
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            QUICK TIPS                                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  ✓  Collect 100+ samples per pose (200+ is better)
+  ✓  Make sure full body is visible in camera
+  ✓  Hold pose steady during collection
+  ✓  Good lighting helps landmark detection
+  ✓  Make each pose clearly different
+  ✓  Save your data before quitting (press 's')!
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         TROUBLESHOOTING                                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  Problem: "No training data found"
+  ➜ Run data_collector.py first, collect samples, press 's' to save
+
+  Problem: Poses not detecting well
+  ➜ Collect more training data (200+ samples per pose)
+
+  Problem: Camera not opening
+  ➜ Close other apps using camera, check permissions
+
+  Problem: Want to test without collecting data
+  ➜ Run: python train_model.py --sample (creates fake data)
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         DOCUMENTATION FILES                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  QUICK_START.md       │  Detailed step-by-step guide
+  POSE_REFERENCE.md    │  How to perform each pose correctly
+  USAGE_GUIDE.md       │  Complete usage instructions
+  TRAINING_SUMMARY.txt │  Quick reference (this file)
+  CHANGELOG.md         │  What's new in this version
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              HAPPY EMOTING! 🎮
+═══════════════════════════════════════════════════════════════════════════════

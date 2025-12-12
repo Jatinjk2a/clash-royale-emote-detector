@@ -19,7 +19,11 @@ class PoseClassifier:
             1: "Yawning", 
             2: "Crying",
             3: "Taunting",
-            4: "Unknown"
+            4: "Angry",
+            5: "Celebrating",
+            6: "Confused",
+            7: "Thumbs_Up",
+            8: "Unknown"
         }
         self.model_path = model_path or "pose_classifier_model.pkl"
         

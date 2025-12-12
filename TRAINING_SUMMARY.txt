@@ -1,0 +1,116 @@
+================================================================================
+                    EMOTE DETECTOR - TRAINING GUIDE
+================================================================================
+
+QUICK 3-STEP PROCESS:
+---------------------
+
+1. COLLECT DATA (10-15 minutes)
+   Command: python data_collector.py
+   
+   - Press 0-7 to select pose
+   - Get into position
+   - Press 'a' to auto-collect 100 samples
+   - Press 's' to save when done
+   - Press 'q' to quit
+
+2. TRAIN MODEL (1 minute)
+   Command: python train_model.py
+   
+   - Loads your collected data
+   - Trains the AI model
+   - Saves trained model
+
+3. RUN DETECTOR
+   Command: python main.py
+   
+   - All 8 emotes now work!
+   - Idle detection active
+   - Enjoy!
+
+================================================================================
+
+THE 8 EMOTES:
+-------------
+0 = Laughing     (hands on waist, mouth open)
+1 = Yawning      (hands over mouth)
+2 = Crying       (hands covering face)
+3 = Taunting     (fists near face)
+4 = Angry        (arms crossed)
+5 = Celebrating  (arms raised up)
+6 = Confused     (hand on head)
+7 = Thumbs Up    (thumb raised)
+
+================================================================================
+
+KEYBOARD CONTROLS (Data Collector):
+-----------------------------------
+0-7  = Select pose to collect
+a    = Start/stop auto-collection
+s    = Save collected data
+l    = Load previously saved data
+t    = Train model with current data
+q    = Quit
+
+KEYBOARD CONTROLS (Main Detector):
+----------------------------------
+q    = Quit
+s    = Save screenshot
+t    = Retrain model
+
+================================================================================
+
+TIPS FOR SUCCESS:
+-----------------
+✓ Collect 100+ samples per pose (200+ is better)
+✓ Make sure full body is visible in camera
+✓ Hold pose steady during collection
+✓ Good lighting helps a lot
+✓ Make each pose clearly different
+✓ Save your data before quitting!
+
+================================================================================
+
+TROUBLESHOOTING:
+----------------
+Problem: "No training data found"
+Solution: Run data_collector.py first, collect samples, press 's' to save
+
+Problem: Poses not detecting well
+Solution: Collect more training data (200+ samples per pose)
+
+Problem: Camera not opening
+Solution: Close other apps using camera, check permissions
+
+Problem: Want to test without collecting data
+Solution: Run "python train_model.py --sample" (creates fake data)
+
+================================================================================
+
+FILES CREATED:
+--------------
+pose_data/pose_features_latest.npy  - Your training data (features)
+pose_data/pose_labels_latest.npy    - Your training data (labels)
+pose_classifier_model.pkl           - Trained AI model
+
+================================================================================
+
+DETAILED GUIDES:
+----------------
+QUICK_START.md      - Step-by-step beginner guide
+POSE_REFERENCE.md   - How to perform each pose correctly
+USAGE_GUIDE.md      - Complete usage instructions
+CHANGELOG.md        - What's new in this version
+
+================================================================================
+
+NEED HELP?
+----------
+1. Read QUICK_START.md for detailed instructions
+2. Check POSE_REFERENCE.md to see how poses should look
+3. Make sure you have good lighting and full body visible
+4. Collect more training data if accuracy is low
+
+================================================================================
+                            HAPPY EMOTING! 🎮
+================================================================================

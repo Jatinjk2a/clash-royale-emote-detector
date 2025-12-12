@@ -27,26 +27,38 @@ class PoseDataCollector:
         
         os.makedirs(data_dir, exist_ok=True)
         
-        # Pose labels
+        # Pose labels - Updated with all 8 emotes
         self.pose_labels = {
             0: "Laughing",
             1: "Yawning", 
             2: "Crying",
-            3: "Taunting"
+            3: "Taunting",
+            4: "Angry",
+            5: "Celebrating",
+            6: "Confused",
+            7: "Thumbs_Up"
         }
         
         print("Pose Data Collector - Auto Collection Mode")
+        print("=" * 60)
         print("Controls:")
-        print("  '0' - Set pose to Laughing") # Adjust if you want to change the pose labels
-        print("  '1' - Set pose to Yawning") 
-        print("  '2' - Set pose to Crying")
-        print("  '3' - Set pose to Taunting")
+        print("  '0' - Laughing (hands on waist, mouth open)")
+        print("  '1' - Yawning (hands over mouth)")
+        print("  '2' - Crying (hands covering face)")
+        print("  '3' - Taunting (fists near face)")
+        print("  '4' - Angry (arms crossed, fists clenched)")
+        print("  '5' - Celebrating (arms raised up)")
+        print("  '6' - Confused (hand on head)")
+        print("  '7' - Thumbs Up (thumb raised)")
+        print()
         print("  'a' - Toggle auto collection (start/stop)")
         print("  's' - Save collected data to files")
         print("  't' - Train model with collected data")
         print("  'l' - Load previously saved data")
         print("  'q' - Quit")
+        print("=" * 60)
         print("\nAuto collection will automatically collect frames as samples!")
+        print("TIP: Collect 100+ samples per pose for best results!")
     
     def collect_data(self):
         """Main data collection loop"""
@@ -119,7 +131,7 @@ class PoseDataCollector:
                        (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
             cv2.putText(frame, f"Auto Collection: {auto_status}", 
                        (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 0), 2)
-            cv2.putText(frame, "Press 0-3 to change pose, 'a' to toggle auto-collect", 
+            cv2.putText(frame, "Press 0-7 to change pose, 'a' to toggle auto-collect", 
                        (10, 120), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
             cv2.putText(frame, "'s' to save, 'l' to load, 't' to train", 
                        (10, 150), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
@@ -138,7 +150,7 @@ class PoseDataCollector:
             
             if key == ord('q'):
                 break
-            elif key >= ord('0') and key <= ord('3'):
+            elif key >= ord('0') and key <= ord('7'):
                 self.current_pose = key - ord('0')
                 self.collected_samples = 0
                 print(f"Switched to collecting: {self.pose_labels[self.current_pose]}")

@@ -1,0 +1,93 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                        MEDIA FILES REFERENCE                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+IMAGES (8 total)
+────────────────────────────────────────────────────────────────────────────
+Pose          │ File                  │ Type      │ Status
+──────────────┼───────────────────────┼───────────┼──────────────────────
+Laughing      │ laughing.png          │ Static    │ ✓ Original
+Yawning       │ yawning.png           │ Static    │ ✓ Original
+Crying        │ crying.png            │ Static    │ ✓ Original
+Taunting      │ taunting.png          │ Static    │ ✓ Original
+Angry         │ angry.jpg             │ Static    │ ✓ Your custom JPG
+Celebrating   │ celebrating.gif       │ Static    │ ✓ Your custom (1 frame)
+Confused      │ confused.gif          │ Animated  │ ✓ Your custom (11 frames)
+Thumbs Up     │ thumbs_up.gif         │ Animated  │ ✓ Your custom (41 frames)
+
+
+SOUNDS (8 total)
+────────────────────────────────────────────────────────────────────────────
+Pose          │ File                      │ Format │ Status
+──────────────┼───────────────────────────┼────────┼──────────────────────
+Laughing      │ laughing.mp3              │ MP3    │ ✓ Original
+Yawning       │ yawning.mp3               │ MP3    │ ✓ Original
+Crying        │ crying.mp3                │ MP3    │ ✓ Original
+Taunting      │ taunting.mp3              │ MP3    │ ✓ Original
+Angry         │ videoplayback.mp3         │ MP3    │ ✓ Your custom
+Celebrating   │ celebrating.wav           │ WAV    │ ✓ Generated
+Confused      │ Confused Hog rider.mp4    │ MP4    │ ✓ Your custom
+Thumbs Up     │ thumbs_up.mp3             │ MP3    │ ✓ Your custom
+
+
+ANIMATION DETAILS
+────────────────────────────────────────────────────────────────────────────
+confused.gif      │ 11 frames  │ ~0.5 seconds loop │ Smooth animation
+thumbs_up.gif     │ 41 frames  │ ~2.0 seconds loop │ Detailed animation
+celebrating.gif   │ 1 frame    │ Static image      │ No animation
+
+
+QUICK COMMANDS
+────────────────────────────────────────────────────────────────────────────
+Test GIF display:     python test_gif_display.py
+Run detector:         python main.py
+Collect training:     python data_collector.py
+Train model:          python train_model.py
+
+
+REQUIREMENTS
+────────────────────────────────────────────────────────────────────────────
+✓ opencv-python       - Image/video processing
+✓ mediapipe          - Pose detection
+✓ numpy              - Array operations
+✓ scikit-learn       - Machine learning
+✓ pygame             - Audio playback
+✓ pillow             - GIF animation support (NEW!)
+
+
+FILE LOCATIONS
+────────────────────────────────────────────────────────────────────────────
+Images:  ./images/
+Sounds:  ./sounds/
+Model:   ./pose_classifier_model.pkl
+Data:    ./pose_data/
+
+
+CUSTOMIZATION
+────────────────────────────────────────────────────────────────────────────
+Add new GIF:
+  1. Place in images/ folder
+  2. Update pose_images dict in main.py
+  3. Restart detector
+
+Add new sound:
+  1. Place in sounds/ folder
+  2. Update sound_files dict in main.py
+  3. Restart detector
+
+Change GIF speed:
+  Edit frame_delay in GifPlayer class (main.py)
+  Lower = faster, Higher = slower
+
+
+TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────────────
+GIF not loading:      pip install pillow
+Sound not playing:    pip install pygame
+File not found:       Check file exists in correct folder
+GIF not animating:    Check if file has multiple frames
+
+
+═══════════════════════════════════════════════════════════════════════════
+                    ALL YOUR CUSTOM FILES ARE INTEGRATED! ✓
+═══════════════════════════════════════════════════════════════════════════
