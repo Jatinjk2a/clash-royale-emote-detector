@@ -1,64 +1,124 @@
 # Clash Royale Emote Detector
 
-A pose classifier for Clash Royale emotes built using MediaPipe for landmark detection and scikit-learn for machine learning classification.
+[![Python](https://img.shields.io/badge/Python-3.7%2B-blue.svg)](https://www.python.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.8%2B-green.svg)](https://opencv.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-orange.svg)](https://mediapipe.dev/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-![Clash Royale Emote Detector in Action](example.png) 
+A real-time pose classifier for Clash Royale emotes built using **MediaPipe** for landmark detection and **scikit-learn** for machine learning classification. Features animated GIF support, idle detection, and 8 different emotes!
 
-## Features
+![Clash Royale Emote Detector in Action](example.png)
 
-- **Pose Detection**: Full body pose with 33 landmarks
-- **Face Detection**: 468 facial landmarks
-- **Hand Detection**: Left and right hand with 21 landmarks each
-- **Pose Classification**: ML model (RandomForest) to classify poses
-- **Real-time Processing**: Live webcam feed processing with pose prediction
-- **Idle Detection**: Automatically detects when no movement is happening and shows idle state
-- **Movement Tracking**: Monitors body movement to distinguish active poses from stillness
-- **Animated GIF Support**: Display animated GIFs for emotes (Celebrating, Confused, Thumbs Up)
-- **Data Collection**: Tool to collect training data for custom poses
-- **Visualization**: Colored landmarks and connections with pose labels
-- **Screenshot Capture**: Save detection results
-- **Audio Feedback**: Plays sounds for detected emotes (with pygame)
+## 🎮 Demo
 
-## Installation
+Perform Clash Royale emotes in front of your webcam and watch them get detected in real-time! The system displays animated GIFs and plays sounds for each detected emote. 
 
-1. Install dependencies:
+## 📋 Table of Contents
+
+- [Features](#-features)
+- [The 8 Emotes](#-the-8-emotes)
+- [Installation](#-installation)
+- [Quick Start](#-quick-start)
+- [Usage](#-usage)
+- [Documentation](#-documentation)
+- [Requirements](#-requirements)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+## ✨ Features
+
+- 🎯 **Pose Detection**: Full body pose with 33 landmarks using MediaPipe
+- 👤 **Face Detection**: 468 facial landmarks for detailed expression tracking
+- 🤚 **Hand Detection**: Left and right hand with 21 landmarks each
+- 🤖 **ML Classification**: RandomForest model to classify 8 different poses
+- ⚡ **Real-time Processing**: Live webcam feed with instant pose prediction
+- 💤 **Idle Detection**: Automatically detects when no movement is happening
+- 📊 **Movement Tracking**: Monitors body movement to distinguish active poses from stillness
+- 🎬 **Animated GIF Support**: Display animated GIFs for emotes (Celebrating, Confused, Thumbs Up)
+- 📚 **Data Collection**: Easy-to-use tool to collect training data for custom poses
+- 🎨 **Visualization**: Colored landmarks and connections with pose labels
+- 📸 **Screenshot Capture**: Save detection results
+- 🔊 **Audio Feedback**: Plays sounds for detected emotes (with pygame)
+
+## 🚀 Installation
+
+### Prerequisites
+- Python 3.7 or higher
+- Webcam
+- Good lighting for best results
+
+### Setup
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/Jatinjk2a/clash-royale-emote-detector.git
+cd clash-royale-emote-detector
+```
+
+2. **Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-**Note**: Pillow is required for GIF animation support. If you only want static images, you can skip it.
+**Dependencies include:**
+- `opencv-python` - Image/video processing
+- `mediapipe` - Pose detection
+- `numpy` - Array operations
+- `scikit-learn` - Machine learning
+- `pygame` - Audio playback
+- `pillow` - GIF animation support
 
-## Usage
+> **Note**: Pillow is required for animated GIF support. If you only want static images, you can skip it.
 
-### ⚠️ IMPORTANT: Training Required for New Emotes
+## 🎯 Quick Start
 
-The pre-trained model only works with the original 4 emotes. To use all 8 emotes, follow these steps:
+### ⚠️ IMPORTANT: Training Required
 
-### Quick Start (3 Steps)
+The pre-trained model only works with the original 4 emotes. To use all 8 emotes, you need to train the model with your own data.
 
-**Step 1: Collect Training Data (10-15 minutes)**
+### 3 Simple Steps
+
+#### **Step 1: Collect Training Data** (10-15 minutes)
 ```bash
 python data_collector.py
 ```
-- Press 0-7 to select each pose
-- Press 'a' to auto-collect 100 samples
-- Press 's' to save when done
+- Press **0-7** to select each pose
+- Press **'a'** to start auto-collection (collects 100 samples)
+- Hold the pose steady
+- Press **'s'** to save when done
 
-**Step 2: Train the Model (1 minute)**
+#### **Step 2: Train the Model** (1 minute)
 ```bash
 python train_model.py
 ```
-- Trains the AI with your collected data
-- Creates `pose_classifier_model.pkl`
+- Automatically loads your collected data
+- Trains the AI model
+- Saves to `pose_classifier_model.pkl`
 
-**Step 3: Run the Detector**
+#### **Step 3: Run the Detector**
 ```bash
 python main.py
 ```
 - All 8 emotes now work!
 - Idle detection active
+- Animated GIFs playing
+- Sounds for each emote
 
-📖 **See [QUICK_START.md](QUICK_START.md) for detailed instructions**
+### 🧪 Quick Test (Optional)
+
+Test the system without collecting real data:
+```bash
+python train_model.py --sample
+```
+Creates fake training data for testing (won't detect poses accurately).
+
+### 📖 Detailed Documentation
+
+For complete instructions, see:
+- **[QUICK_START.md](QUICK_START.md)** - Step-by-step beginner guide
+- **[POSE_REFERENCE.md](POSE_REFERENCE.md)** - How to perform each pose correctly
+- **[WORKFLOW.txt](WORKFLOW.txt)** - Visual workflow diagram
+- **[GIF_SUPPORT.md](GIF_SUPPORT.md)** - GIF animation guide
 
 ### Controls
 
@@ -86,40 +146,121 @@ To collect your own training data:
 python data_collector.py
 ```
 
-## Files
+## 📁 Project Structure
 
-- `holistic_detector.py`: Core detector class with MediaPipe integration
-- `pose_classifier.py`: ML model for pose classification using Random Forest
-- `data_collector.py`: Tool for collecting training data and model training
-- `main.py`: Main application script with pose classification
-- `requirements.txt`: Python dependencies
+```
+clash-royale-emote-detector/
+├── main.py                      # Main detector application
+├── holistic_detector.py         # MediaPipe pose detection
+├── pose_classifier.py           # ML model for classification
+├── data_collector.py            # Training data collection tool
+├── train_model.py               # Model training script
+├── test_gif_display.py          # GIF display test utility
+├── images/                      # Emote images and GIFs
+├── sounds/                      # Audio files for emotes
+├── pose_data/                   # Training data storage
+└── docs/                        # Documentation files
+```
 
-## Pose Classes
+## 🤝 Contributing
 
-The model can classify the following poses:
+Contributions are welcome! Here are some ways you can contribute:
 
-### Original Emotes
-| Emote | Description | Reference |
-|-------|-------------|-----------|
-| **Laughing** | Hands on waist, mouth wide open | <img src="images/laughing.png" width="100" height="100"> |
-| **Yawning** | Hands over mouth | <img src="images/yawning.png" width="100" height="100"> |
-| **Crying** | Hands covering face | <img src="images/crying.png" width="100" height="100"> |
-| **Taunting** | Balled fists close to face | <img src="images/taunting.png" width="100" height="100"> |
+- 🐛 Report bugs and issues
+- 💡 Suggest new features or emotes
+- 📝 Improve documentation
+- 🎨 Add better emote images/GIFs
+- 🔊 Add better sound effects
+- 🧪 Add tests
 
-### New Emotes (Added)
-| Emote | Description | Reference |
-|-------|-------------|-----------|
-| **Angry** | Arms crossed, fists clenched | <img src="images/angry.png" width="100" height="100"> |
-| **Celebrating** | Arms raised up in victory | <img src="images/celebrating.png" width="100" height="100"> |
-| **Confused** | Hand on head, scratching | <img src="images/confused.png" width="100" height="100"> |
-| **Thumbs Up** | Thumb raised in approval | <img src="images/thumbs_up.png" width="100" height="100"> |
+### How to Contribute
 
-**Note**: The new emotes have placeholder images and sounds. You'll need to retrain the model with actual training data for these poses to work properly. Use `data_collector.py` to collect training samples.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## Requirements
+## 🐛 Troubleshooting
 
-- Python 3.7+
-- OpenCV 4.8+
-- MediaPipe 0.10+
-- NumPy 1.24+
-- scikit-learn 1.3+
+### Common Issues
+
+**Camera not opening**
+- Close other applications using the webcam
+- Check camera permissions
+- Try a different camera index in the code
+
+**GIFs not animating**
+- Install Pillow: `pip install pillow`
+- Check if GIF file has multiple frames
+
+**Poses not detecting well**
+- Collect more training data (200+ samples per pose)
+- Ensure good lighting
+- Make sure full body is visible
+- Make poses more distinct
+
+**Sound not playing**
+- Install pygame: `pip install pygame`
+- Check if sound files exist in `sounds/` folder
+- Some formats may not work - convert to MP3 or WAV
+
+**"No training data found"**
+- Run `data_collector.py` first
+- Collect samples for each pose
+- Press 's' to save before quitting
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- **MediaPipe** - For the amazing pose detection framework
+- **OpenCV** - For computer vision tools
+- **scikit-learn** - For machine learning capabilities
+- **Clash Royale** - For the emote inspiration
+
+## 📧 Contact
+
+**Jatin** - [@Jatinjk2a](https://github.com/Jatinjk2a)
+
+Project Link: [https://github.com/Jatinjk2a/clash-royale-emote-detector](https://github.com/Jatinjk2a/clash-royale-emote-detector)
+
+---
+
+⭐ **Star this repo** if you found it helpful!
+
+Made with ❤️ and Python
+- `l` - Load previously saved data
+- `t` - Train model with current data
+- `q` - Quit
+
+**Main Detector** (`main.py`):
+- `q` - Quit
+- `s` - Save screenshot
+- `t` - Retrain model
+
+### Idle Detection
+
+The system includes intelligent idle detection:
+- Monitors body movement between frames
+- Shows "IDLE" when no significant movement for ~1 second
+- Prevents false emote detections when sitting still
+- Automatically resumes when movement detected
+
+Adjust sensitivity in `main.py`:
+```python
+movement_threshold = 0.01  # Lower = more sensitive
+idle_threshold = 30        # Frames before idle state
+```
+
+## 🛠️ Requirements
+
+- **Python**: 3.7 or higher
+- **OpenCV**: 4.8+
+- **MediaPipe**: 0.10+
+- **NumPy**: 1.24+
+- **scikit-learn**: 1.3+
+- **pygame**: 2.5+ (for audio)
+- **Pillow**: 10.0+ (for GIF support)
