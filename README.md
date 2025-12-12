@@ -7,8 +7,6 @@
 
 A real-time pose classifier for Clash Royale emotes built using **MediaPipe** for landmark detection and **scikit-learn** for machine learning classification. Features animated GIF support, idle detection, and 8 different emotes!
 
-![Clash Royale Emote Detector in Action](example.png)
-
 ## 🎮 Demo
 
 Perform Clash Royale emotes in front of your webcam and watch them get detected in real-time! The system displays animated GIFs and plays sounds for each detected emote. 
